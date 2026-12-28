@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Create User</title></head>
+<body>
+<h1>Create User</h1>
+<p th:if="${error}" th:text="${error}" role="alert"></p>
+<form th:action="@{/users}" method="post">
+  <label>Username <input name="username" required minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]+" title="Use letters, numbers, dot, underscore or hyphen."></label><br>
+  <label>Full name <input name="displayName" required minlength="2" maxlength="100"></label><br>
+  <label>Password <input name="password" type="password" required minlength="8" maxlength="100" autocomplete="new-password"></label><br>
+  <button type="submit">Create user</button>
+</form>
+<a th:href="@{/users}">Back</a>
+</body>
+</html>

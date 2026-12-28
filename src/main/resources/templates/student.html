@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>Student Data</title>
+</head>
+<body>
+<h1>Student Details</h1>
+NAME :<b th:text="${student.name}"></b><br/>
+SCORE:<b th:text="${student.score}"></b><br/>
+<a th:href="@{/students}">Back to students</a>
+</body>
+</html>

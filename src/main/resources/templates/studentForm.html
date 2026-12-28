@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>Student Form</title>
+</head>
+<body>
+<h1 th:text="${formTitle}">Student Form</h1>
+<form th:action="@{/saveStudent}" th:object="${student}" method="post">
+	<input type="hidden" th:field="*{id}" />
+	<label>Name: <input type="text" th:field="*{name}" minlength="2" maxlength="60" pattern="[\p{L}]+( +[\p{L}]+)*" title="Use 2–60 letters, with single spaces between words." required /></label>
+	<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span><br />
+	<label>Score: <input type="number" th:field="*{score}" min="0" max="100" step="1" title="Enter a whole number from 0 to 100." required /></label>
+	<span th:if="${#fields.hasErrors('score')}" th:errors="*{score}"></span><br />
+	<button type="submit">Save</button>
+	<button type="reset">Reset</button>
+</form>
+<a th:href="@{/students}">Back to students</a>
+</body>
+</html>
