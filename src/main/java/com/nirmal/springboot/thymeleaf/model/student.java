@@ -20,7 +20,7 @@ public class student {
 	private Long id;
 	@NotBlank(message = "Name is required.")
 	@Size(min = 2, max = 60, message = "Name must be between 2 and 60 characters.")
-	@Pattern(regexp = "^\\p{L}+(?: +\\p{L}+)*$", message = "Use letters only !!!, with single spaces between words.")
+	@Pattern(regexp = "^\\p{L}+(?: +\\p{L}+)*$", message = "Use letters only !!! nirmal, with single spaces between words.")
 	private String name;
 	@NotBlank(message = "Score is required.")
 	@Pattern(regexp = "^(100|[1-9]?[0-9])$", message = "Score must be a whole number from 0 to 100.")
