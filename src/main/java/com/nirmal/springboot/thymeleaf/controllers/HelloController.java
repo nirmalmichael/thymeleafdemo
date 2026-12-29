@@ -101,4 +101,5 @@ public class HelloController {
 		studentService.deleteStudent(id);
 		return "redirect:/students";
 	}
+	
 }
